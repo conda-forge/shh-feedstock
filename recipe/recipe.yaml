@@ -8,6 +8,8 @@ package:
 source:
   url: https://github.com/desbma/shh/archive/refs/tags/v${{ version }}.tar.gz
   sha256: 03f5b47fac49117beef7029e4565e4a32c39e184aa3ca91a595f8e40b2df65e8
+  patches:
+    - patches/0001-respect-CC-env-var.patch
 
 build:
   number: 0

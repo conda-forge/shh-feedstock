@@ -1,0 +1,24 @@
+From: Salim B <git@salim.space>
+Subject: [PATCH] build: respect CC environment variable
+
+Use the C compiler from the CC environment variable when set, falling
+back to "cc", instead of always invoking a bare "cc". This is needed in
+environments like conda-forge where only a prefixed compiler is on PATH.
+---
+ build.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/build.rs b/build.rs
+index 88ec88f..5a7d9c4 100644
+--- a/build.rs
++++ b/build.rs
+@@ -22,7 +22,8 @@ fn is_syscall_line(l: &str) -> bool {
+ /// Read the sorted address family names of the C library socket header, excluding `AF_UNSPEC` and `AF_MAX`
+ fn address_families() -> Vec<String> {
+     // Same extraction as https://github.com/systemd/systemd/blob/v257/src/basic/generate-af-list.sh
+-    let output = Command::new("cc")
++    let c_compiler = env::var("CC").unwrap_or_else(|_| "cc".to_owned());
++    let output = Command::new(c_compiler)
+         .args(["-E", "-dM", "-include", "sys/socket.h", "-"])
+         .stdin(Stdio::null())
+         .stdout(Stdio::piped())
