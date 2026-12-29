@@ -8,6 +8,7 @@ package:
 source:
   url: https://github.com/desbma/shh/archive/refs/tags/v${{ version }}.tar.gz
   sha256: 03f5b47fac49117beef7029e4565e4a32c39e184aa3ca91a595f8e40b2df65e8
+  # TODO: drop once shh > 2026.12.27 is released (which ships https://github.com/desbma/shh/commit/2f28a93e632cbfc3a2bdc87a6a5317d443da618c)
   patches:
     - patches/0001-respect-CC-env-var.patch
 
